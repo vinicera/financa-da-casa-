@@ -43,8 +43,28 @@ class Lancamento(ABC):
             "data": self.data.isoformat(),
         }
 
+    # -- métodos especiais ----------------------------------------------------
+
+    def __str__(self) -> str:
+        """``"16/11/2026  Feira  -R$ 74,50"``."""
+        return f"{self.data:%d/%m/%Y}  {self.descricao}  {self.efeito_no_saldo()}"
+
     def __repr__(self) -> str:
         return f"{type(self).__name__}({self.descricao!r}, {self.valor}, {self.data:%d/%m/%Y})"
+
+    def __eq__(self, outro: object) -> bool:
+        if not isinstance(outro, Lancamento):
+            return NotImplemented
+        return self.id == outro.id
+
+    def __hash__(self) -> int:
+        return hash(self.id)
+
+    def __lt__(self, outro: "Lancamento") -> bool:
+        """Ordem natural: por data (permite ``sorted(lancamentos)``)."""
+        if not isinstance(outro, Lancamento):
+            return NotImplemented
+        return (self.data, self.descricao) < (outro.data, outro.descricao)
 
 
 class Gasto(Lancamento):

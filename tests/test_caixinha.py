@@ -1,6 +1,6 @@
 import pytest
 
-from app.modelos import Caixinha, ContaFixa, Dinheiro, ErroDeNegocio, Reserva, Variavel
+from app.modelos import Caixinha, ContaFixa, Dinheiro, ErroDeNegocio, Objetivo, Reserva, Variavel
 
 R = Dinheiro.de_reais
 
@@ -71,3 +71,50 @@ def test_ida_e_volta_pelo_dicionario():
     copia = Caixinha.de_dict(original.para_dict())
     assert type(copia) is Reserva
     assert (copia.id, copia.nome, copia.aporte, copia.icone) == (original.id, "Viagem", R(250), "✈️")
+
+
+class TestObjetivo:
+    """Segundo nível da hierarquia: Caixinha -> Reserva -> Objetivo."""
+
+    def test_herda_de_reserva(self):
+        o = Caixinha.criar("objetivo", "Viagem", Dinheiro.de_reais(300), meta=Dinheiro.de_reais(4500))
+        assert isinstance(o, Objetivo) and isinstance(o, Reserva)
+        assert o.acumula_entre_ciclos()  # herdado da Reserva
+        assert o.alocado_da_renda(Dinheiro.de_reais(999)) == Dinheiro.de_reais(300)  # idem
+
+    def test_meta_validada(self):
+        with pytest.raises(ErroDeNegocio):
+            Objetivo("Viagem", Dinheiro.de_reais(300))
+        with pytest.raises(ErroDeNegocio):
+            Objetivo("Viagem", Dinheiro.de_reais(300), meta=Dinheiro.zero())
+
+    def test_dica_usa_super(self):
+        o = Objetivo("Viagem", Dinheiro.de_reais(300), meta=Dinheiro.de_reais(1000))
+        assert o.ciclos_para_meta() == 4
+        assert o.dica(Dinheiro.zero()).startswith("Guardando R$ 300,00 por ciclo.")
+        assert "4 ciclo(s)" in o.dica(Dinheiro.zero())
+
+    def test_ida_e_volta_pelo_dicionario(self):
+        o = Objetivo("Carro", Dinheiro.de_reais(500), meta=Dinheiro.de_reais(20000))
+        copia = Caixinha.de_dict(o.para_dict())
+        assert isinstance(copia, Objetivo) and copia.meta == o.meta and copia == o
+
+
+def test_polimorfismo_em_colecao_heterogenea():
+    """O mesmo método, chamado numa lista de tipos diferentes, responde diferente."""
+    gasto = Dinheiro.de_reais(150)
+    caixinhas = [
+        ContaFixa("Luz", Dinheiro.de_reais(100)),
+        Variavel("Mercado", Dinheiro.de_reais(100)),
+        Reserva("Emergência", Dinheiro.de_reais(100)),
+        Objetivo("Viagem", Dinheiro.de_reais(100), meta=Dinheiro.de_reais(1000)),
+    ]
+    alocado = [c.alocado_da_renda(gasto) for c in caixinhas]
+    assert alocado == [Dinheiro.de_reais(150), Dinheiro.de_reais(150), Dinheiro.de_reais(100), Dinheiro.de_reais(100)]
+    assert len({c.dica(gasto) for c in caixinhas}) == 4  # quatro respostas diferentes
+
+
+def test_str_e_repr():
+    c = Variavel("Mercado", Dinheiro.de_reais(1200), icone="🛒")
+    assert str(c) == "🛒 Mercado (Variável, aporte R$ 1.200,00)"
+    assert repr(c) == "Variavel(nome='Mercado', aporte=R$ 1.200,00)"

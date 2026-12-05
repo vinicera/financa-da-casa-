@@ -54,6 +54,9 @@
       <span class="rotulo {% if st == 'paga' %}positivo{% elif st == 'atrasada' %}negativo{% endif %}" style="width:84px; text-align:right">{{ st }}</span>
     </div>
   {% endfor %}
+  <form method="post" action="/parcelas/{{ p.id }}/excluir" style="margin-top:12px">
+    <button type="submit" class="botao contorno pequeno">Excluir parcelamento</button>
+  </form>
 </details>
 {% endfor %}
 {% endif %}

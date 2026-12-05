@@ -8,6 +8,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from .estado import Estado
+from .ia import ClassificadorKNN, ClassificadorNaiveBayes, avaliar
 from .modelos import Dinheiro, ErroDeNegocio, NaoEncontrado
 from .modelos.casa import ORDENS_DE_GASTOS
 
@@ -96,6 +97,27 @@ def criar_rotas_api(estado: Estado) -> APIRouter:
             }
             for p in estado.casa.parcelamentos
         ]
+
+    @api.get("/ia/sugestao")
+    def sugerir_caixinha(descricao: str) -> dict[str, Any]:
+        """Qual caixinha a IA sugere para um gasto com esta descrição."""
+        sugestao = estado.casa.sugerir_caixinha(descricao, estado.classificador)
+        if sugestao is None:
+            return {"caixinha": None, "confianca": None}
+        c = estado.casa.caixinha(sugestao.rotulo)
+        return {"caixinha": {"id": c.id, "nome": c.nome}, "confianca": round(sugestao.confianca, 3)}
+
+    @api.get("/ia/avaliacao")
+    def avaliar_classificadores() -> dict[str, Any]:
+        """Compara as duas estratégias de IA (acurácia "deixa um de fora")."""
+        exemplos = estado.casa.exemplos_de_treino()
+        return {
+            "exemplos": len(exemplos),
+            "acuracia": {
+                "knn": round(avaliar(ClassificadorKNN(k=3), exemplos), 3),
+                "naive_bayes": round(avaliar(ClassificadorNaiveBayes(), exemplos), 3),
+            },
+        }
 
     @api.post("/desfazer")
     def desfazer() -> dict[str, Any]:

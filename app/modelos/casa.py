@@ -10,11 +10,14 @@ Estruturas de dados usadas aqui:
 - **Pilha** para o histórico de ações (botão Desfazer).
 - **Heap / fila de prioridade** para os próximos vencimentos de parcelas.
 - **Merge sort** para ordenar a lista de gastos na tela.
+
+Componente de IA: ``sugerir_caixinha`` treina um ``Classificador`` com os
+gastos já lançados e sugere a caixinha de um gasto novo pela descrição.
 """
 
 from dataclasses import dataclass
 from datetime import date
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..estruturas import FilaDePrioridade, Pilha, fatia_por_intervalo, inserir_ordenado, merge_sort
 from .acoes import (
@@ -27,6 +30,7 @@ from .acoes import (
     RemoverCaixinha,
     RemoverEntrada,
     RemoverGasto,
+    RemoverParcelamento,
 )
 from .caixinha import Caixinha
 from .ciclo import CicloFinanceiro
@@ -34,6 +38,12 @@ from .dinheiro import Dinheiro
 from .erros import ErroDeNegocio, NaoEncontrado
 from .lancamento import Entrada, Gasto
 from .parcelamento import Parcela, Parcelamento
+
+if TYPE_CHECKING:
+    from ..ia import Classificador, Sugestao
+
+CONFIANCA_MINIMA = 0.5
+"""Abaixo disso a sugestão da IA é descartada e o gasto fica sem caixinha."""
 
 MARGEM_DO_RITMO = 10
 """Pontos percentuais de tolerância. Gasto não é linear (mercado no início do
@@ -98,6 +108,8 @@ class Resumo:
 
 
 class Casa:
+    """Objeto principal: reúne caixinhas, lançamentos, parcelamentos e o histórico."""
+
     def __init__(self, nome: str = "Nossa casa", dia_inicio_ciclo: int = 1) -> None:
         self.nome = nome
         self.dia_inicio_ciclo = dia_inicio_ciclo
@@ -146,14 +158,21 @@ class Casa:
         return not self._historico.esta_vazia()
 
     @property
+    def tamanho_historico(self) -> int:
+        """Quantas ações podem ser desfeitas."""
+        return len(self._historico)
+
+    @property
     def ultima_acao(self) -> Acao | None:
         return None if self._historico.esta_vazia() else self._historico.topo()
 
     def limpar_historico(self) -> None:
         self._historico = Pilha()
 
-    def criar_caixinha(self, tipo: str, nome: str, aporte: Dinheiro | None = None, icone: str = "📦") -> Caixinha:
-        caixinha = Caixinha.criar(tipo, nome, aporte, icone)
+    def criar_caixinha(
+        self, tipo: str, nome: str, aporte: Dinheiro | None = None, icone: str = "📦", **extras: Any
+    ) -> Caixinha:
+        caixinha = Caixinha.criar(tipo, nome, aporte, icone, **extras)
         self.executar(AdicionarCaixinha(caixinha))
         return caixinha
 
@@ -187,6 +206,9 @@ class Casa:
         p = Parcelamento(descricao, valor_total, total_parcelas, primeiro_vencimento)
         self.executar(AdicionarParcelamento(p))
         return p
+
+    def remover_parcelamento(self, parcelamento_id: str) -> None:
+        self.executar(RemoverParcelamento(parcelamento_id))
 
     def pagar_parcela(self, parcelamento_id: str, numero: int, em: date) -> None:
         self.executar(PagarParcela(parcelamento_id, numero, em))
@@ -359,6 +381,35 @@ class Casa:
             reservado=reservado,
             guardado=guardado,
         )
+
+    # ======================================================================
+    # Inteligência artificial
+    # ======================================================================
+
+    def exemplos_de_treino(self) -> list[tuple[str, str]]:
+        """Pares ``(descrição, id da caixinha)`` de todos os gastos com caixinha."""
+        return [(g.descricao, g.caixinha_id) for g in self._gastos if g.caixinha_id in self._caixinhas]
+
+    def sugerir_caixinha(self, descricao: str, classificador: "Classificador") -> "Sugestao | None":
+        """Sugestão de caixinha para um gasto novo, ou ``None`` se a IA não tiver confiança."""
+        classificador.treinar(self.exemplos_de_treino())
+        sugestao = classificador.prever(descricao)
+        if sugestao is None or sugestao.confianca < CONFIANCA_MINIMA:
+            return None
+        return sugestao
+
+    # ======================================================================
+    # Métodos especiais
+    # ======================================================================
+
+    def __str__(self) -> str:
+        return (
+            f"{self.nome}: {len(self._caixinhas)} caixinha(s), {len(self._gastos)} gasto(s), "
+            f"{len(self._entradas)} entrada(s), {len(self._parcelamentos)} parcelamento(s)"
+        )
+
+    def __repr__(self) -> str:
+        return f"Casa(nome={self.nome!r}, dia_inicio_ciclo={self.dia_inicio_ciclo})"
 
     # ======================================================================
     # Persistência

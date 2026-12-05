@@ -19,6 +19,7 @@
     <div class="dupla">
       <input name="data" type="date" value="{{ hoje.isoformat() }}" required aria-label="Data">
       <select name="caixinha_id" aria-label="Caixinha">
+        <option value="auto" selected>✨ Escolher com IA</option>
         <option value="">Sem caixinha</option>
         {% for c in casa.caixinhas %}<option value="{{ c.id }}">{{ c.icone }} {{ c.nome }}</option>{% endfor %}
       </select>

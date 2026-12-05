@@ -28,6 +28,7 @@ def criar_casa_exemplo(hoje: date | None = None) -> Casa:
     mercado = casa.criar_caixinha("variavel", "Mercado", r(1200), "🛒")
     lazer = casa.criar_caixinha("variavel", "Lazer", None, "🎉")
     casa.criar_caixinha("reserva", "Reserva de emergência", r(400), "🛟")
+    casa.criar_caixinha("objetivo", "Viagem de férias", r(300), "✈️", meta=r(4500))
 
     casa.lancar_entrada("Salário Ana", r(3200), dia(1))
     casa.lancar_entrada("Salário Bruno", r(2600), dia(1))
@@ -42,6 +43,22 @@ def criar_casa_exemplo(hoje: date | None = None) -> Casa:
     casa.lancar_gasto("Pizza de sexta", r(89.90), dia(6), lazer.id)
     casa.lancar_gasto("Cinema", r(64.00), dia(13), lazer.id)
     casa.lancar_gasto("Farmácia", r(42.35), dia(11))
+
+    # Histórico dos dois ciclos anteriores: é com ele que a IA aprende a
+    # sugerir a caixinha de um gasto novo pela descrição.
+    historico = [
+        ("Aluguel", 1800, 5, aluguel), ("Internet fibra", 119.90, 10, internet),
+        ("Conta de luz", 188.12, 12, luz), ("Compra do mês no supermercado", 512.40, 2, mercado),
+        ("Feira de domingo", 68.00, 8, mercado), ("Padaria pão e leite", 19.50, 15, mercado),
+        ("Açougue carne da semana", 96.30, 18, mercado), ("Hortifruti frutas e verduras", 45.20, 22, mercado),
+        ("Pizza com os amigos", 112.00, 7, lazer), ("Cinema e pipoca", 58.00, 14, lazer),
+        ("Bar de sexta", 84.50, 21, lazer), ("Show de música", 150.00, 25, lazer),
+    ]
+    ciclo_anterior = ciclo.anterior()
+    for ciclo_passado in (ciclo_anterior, ciclo_anterior.anterior()):
+        for descricao, valor, n, caixinha in historico:
+            data = min(ciclo_passado.inicio + timedelta(days=n - 1), ciclo_passado.fim)
+            casa.lancar_gasto(descricao, r(valor), data, caixinha.id)
 
     geladeira = casa.criar_parcelamento("Geladeira", r(3500), 10, inicio.replace(day=10) - timedelta(days=62))
     geladeira.pagar(1, geladeira.vencimento(1))

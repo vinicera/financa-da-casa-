@@ -85,3 +85,14 @@ def test_ida_e_volta_pelo_dicionario():
     copia = Parcelamento.de_dict(p.para_dict())
     assert copia.para_dict() == p.para_dict()
     assert copia.parcela(2).pago_em == date(2026, 9, 9)
+
+
+def test_metodos_especiais_do_parcelamento():
+    from datetime import date
+
+    from app.modelos import Dinheiro, Parcelamento
+
+    p = Parcelamento("TV", Dinheiro.de_reais(1000), 3, date(2026, 1, 31))
+    assert len(p) == 3
+    assert str(p) == "TV: 3x de R$ 333,33 (0 pagas)"
+    assert str(p.parcela(2)) == "TV 2/3 — R$ 333,33 vence 28/02/2026"

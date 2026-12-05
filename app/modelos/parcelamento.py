@@ -39,6 +39,10 @@ class Parcela:
             return "paga"
         return "atrasada" if self.vencimento < hoje else "pendente"
 
+    def __str__(self) -> str:
+        """``"Notebook 3/12 — R$ 358,32 vence 05/01/2027"``."""
+        return f"{self.descricao} {self.numero}/{self.total} — {self.valor} vence {self.vencimento:%d/%m/%Y}"
+
 
 class Parcelamento:
     def __init__(
@@ -132,6 +136,18 @@ class Parcelamento:
     def _validar_numero(self, n: int) -> None:
         if not 1 <= n <= self.total_parcelas:
             raise ErroDeNegocio(f"Parcela {n} não existe (vai de 1 a {self.total_parcelas}).")
+
+    # -- métodos especiais ----------------------------------------------------
+
+    def __len__(self) -> int:
+        """Número de parcelas (``len(parcelamento)``)."""
+        return self.total_parcelas
+
+    def __str__(self) -> str:
+        return f"{self.descricao}: {self.total_parcelas}x de {self.valor_da_parcela(1)} ({self.parcelas_pagas} pagas)"
+
+    def __repr__(self) -> str:
+        return f"Parcelamento({self.descricao!r}, {self.valor_total}, {self.total_parcelas}x)"
 
     # -- persistência ---------------------------------------------------------
 

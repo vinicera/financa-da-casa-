@@ -91,3 +91,7 @@ class CicloFinanceiro:
     def intervalo(self) -> str:
         """``"20/10 a 19/11"``."""
         return f"{self.inicio:%d/%m} a {self.fim:%d/%m}"
+
+    def __str__(self) -> str:
+        """``"Nov 2026 (01/11 a 30/11)"``."""
+        return f"{self.rotulo} ({self.intervalo})"

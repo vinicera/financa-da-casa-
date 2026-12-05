@@ -23,8 +23,8 @@ def test_paginas_abrem(cliente, url):
 
 
 def test_navega_entre_ciclos(cliente):
-    resposta = cliente.get("/gastos?ciclo=2026-10-15")
-    assert "Out 2026" in resposta.text
+    resposta = cliente.get("/gastos?ciclo=2026-08-15")
+    assert "Ago 2026" in resposta.text
     assert "Nenhum gasto neste ciclo" in resposta.text
 
 
@@ -85,3 +85,26 @@ def test_pagar_parcela(cliente):
     note = next(p for p in parcelas if p["descricao"] == "Notebook")
     r = cliente.post(f"/parcelas/{note['id']}/pagar", data={"numero": 1})
     assert "Parcela 1 marcada como paga" in r.text
+
+
+def test_excluir_parcelamento(cliente):
+    parcelas = cliente.get("/api/parcelamentos").json()
+    note = next(p for p in parcelas if p["descricao"] == "Notebook")
+    r = cliente.post(f"/parcelas/{note['id']}/excluir")
+    assert "Parcelamento excluído" in r.text
+    restantes = [p["descricao"] for p in cliente.get("/api/parcelamentos").json()]
+    assert "Notebook" not in restantes
+
+
+def test_ia_escolhe_a_caixinha_pelo_formulario(cliente):
+    r = cliente.post(
+        "/gastos", data={"descricao": "Feira do sábado", "valor": "30", "data": "2026-11-16", "caixinha_id": "auto"}
+    )
+    assert "Mercado (sugestão da IA)" in r.text
+
+
+def test_api_da_ia(cliente):
+    sugestao = cliente.get("/api/ia/sugestao", params={"descricao": "Pizza de sábado"}).json()
+    assert sugestao["caixinha"]["nome"] == "Lazer"
+    avaliacao = cliente.get("/api/ia/avaliacao").json()
+    assert set(avaliacao["acuracia"]) == {"knn", "naive_bayes"}

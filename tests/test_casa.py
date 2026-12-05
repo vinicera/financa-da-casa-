@@ -80,6 +80,19 @@ class TestDesfazer:
         assert p.parcelas_pagas == 0
         assert "parcela 1" in acao.descricao
 
+    def test_excluir_parcelamento_e_desfazer(self, casa):
+        p = casa.criar_parcelamento("Geladeira", R(3000), 10, date(2026, 11, 5))
+        casa.pagar_parcela(p.id, 1, HOJE)
+        casa.remover_parcelamento(p.id)
+        assert casa.parcelamentos == []
+        acao = casa.desfazer()
+        assert "Geladeira" in acao.descricao
+        assert casa.parcelamento(p.id).parcelas_pagas == 1  # volta com os pagamentos
+
+    def test_excluir_parcelamento_inexistente(self, casa):
+        with pytest.raises(NaoEncontrado):
+            casa.remover_parcelamento("nao-existe")
+
     def test_acao_que_falha_nao_entra_na_pilha(self, casa):
         with pytest.raises(NaoEncontrado):
             casa.remover_gasto("nao-existe")
@@ -135,3 +148,12 @@ def test_persistencia_ida_e_volta(repo_cls, tmp_path):
 def test_json_inexistente_comeca_vazio(tmp_path):
     casa = RepositorioJson(tmp_path / "nao_existe.json").carregar()
     assert casa.caixinhas == []
+
+
+def test_lancamentos_tem_ordem_natural_e_str(casa):
+    b = casa.lancar_gasto("Banana", R(5), date(2026, 11, 3))
+    a = casa.lancar_gasto("Arroz", R(20), date(2026, 11, 2))
+    assert sorted([b, a]) == [a, b]  # __lt__ por data
+    assert str(a) == "02/11/2026  Arroz  -R$ 20,00"
+    assert a != b and a == a
+    assert str(casa).startswith("Teste: 0 caixinha(s), 2 gasto(s)")

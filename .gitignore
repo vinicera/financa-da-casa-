@@ -20,3 +20,6 @@ dados/
 Thumbs.db
 .vscode/
 .idea/
+
+# Pacote de entrega (zip)
+entrega/

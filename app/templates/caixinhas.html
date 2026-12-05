@@ -13,14 +13,14 @@
 {% for tipo, nome in tipos.items() %}
   {% set linhas = r.linhas | selectattr("caixinha.tipo", "equalto", tipo) | list %}
   {% if linhas %}
-  <h2 class="titulo-secao">{{ {"conta_fixa": "Contas fixas", "variavel": "Variáveis", "reserva": "Reservas"}[tipo] }}</h2>
+  <h2 class="titulo-secao">{{ {"conta_fixa": "Contas fixas", "variavel": "Variáveis", "reserva": "Reservas", "objetivo": "Objetivos"}[tipo] }}</h2>
   <div class="cartao" style="margin-top:0">
     {% for l in linhas %}
       <div class="linha">
-        <span class="ladrilho {% if tipo == 'reserva' %}reserva{% endif %}">{{ l.caixinha.icone }}</span>
+        <span class="ladrilho {% if tipo in ('reserva', 'objetivo') %}reserva{% endif %}">{{ l.caixinha.icone }}</span>
         <div class="meio">
           <span class="titulo">{{ l.caixinha.nome }}</span>
-          <span class="sub">{% if l.caixinha.aporte %}aporte {{ l.caixinha.aporte }}{% else %}sem aporte · gasta do livre{% endif %}</span>
+          <span class="sub">{% if l.caixinha.aporte %}aporte {{ l.caixinha.aporte }}{% else %}sem aporte · gasta do livre{% endif %}{% if l.caixinha.meta is defined %} · meta {{ l.caixinha.meta }}{% endif %}</span>
         </div>
         <div class="direita">
           <span class="num {% if l.disponivel.centavos < 0 %}negativo{% endif %}">{{ l.disponivel }}</span>
@@ -48,8 +48,9 @@
       </select>
       <input name="aporte" placeholder="Aporte (opcional)" inputmode="decimal" aria-label="Aporte por ciclo">
     </div>
+    <input name="meta" placeholder="Meta (só para Objetivo, ex.: 6.000,00)" inputmode="decimal" aria-label="Meta do objetivo">
     <p class="apoio"><strong>Conta fixa</strong>: valor previsível. <strong>Variável</strong>: oscila.
-      <strong>Reserva</strong>: dinheiro guardado. Sem aporte, o gasto sai direto do livre.</p>
+      <strong>Reserva</strong>: dinheiro guardado. <strong>Objetivo</strong>: reserva com meta. Sem aporte, o gasto sai direto do livre.</p>
     <button type="submit" class="botao">Criar caixinha</button>
   </form>
 </details>

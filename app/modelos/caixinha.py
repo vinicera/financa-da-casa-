@@ -5,7 +5,8 @@ Hierarquia de classes (herança + polimorfismo):
     Caixinha (abstrata)
     ├── ContaFixa   — contas de valor previsível (aluguel, internet)
     ├── Variavel    — consumo que oscila (mercado, lazer)
-    └── Reserva     — dinheiro guardado (emergência, viagem)
+    └── Reserva     — dinheiro guardado (emergência)
+        └── Objetivo — reserva com uma meta de valor (viagem, carro)
 
 Cada subclasse responde do seu jeito às mesmas perguntas — "quanto você tira
 da renda do mês?" e "seu saldo passa para o próximo ciclo?". Quem usa uma
@@ -121,6 +122,11 @@ class Caixinha(ABC):
         }
 
     @classmethod
+    def _extras_de_dict(cls, dados: dict[str, Any]) -> dict[str, Any]:
+        """Argumentos a mais que a subclasse lê do JSON (padrão: nenhum)."""
+        return {}
+
+    @classmethod
     def de_dict(cls, dados: dict[str, Any]) -> "Caixinha":
         """Fábrica: escolhe a subclasse certa pelo campo ``tipo``."""
         subclasse = cls._registro.get(dados.get("tipo", ""))
@@ -132,21 +138,41 @@ class Caixinha(ABC):
             aporte=None if aporte is None else Dinheiro(aporte),
             icone=dados.get("icone", "📦"),
             id=dados["id"],
+            **subclasse._extras_de_dict(dados),
         )
 
     @classmethod
-    def criar(cls, tipo: str, nome: str, aporte: Dinheiro | None = None, icone: str = "📦") -> "Caixinha":
+    def criar(
+        cls, tipo: str, nome: str, aporte: Dinheiro | None = None, icone: str = "📦", **extras: Any
+    ) -> "Caixinha":
+        """Fábrica: cria a subclasse indicada por ``tipo`` (ex.: ``"reserva"``)."""
         subclasse = cls._registro.get(tipo)
         if subclasse is None:
             raise ErroDeNegocio(f"Tipo de caixinha desconhecido: {tipo!r}")
-        return subclasse(nome=nome, aporte=aporte, icone=icone)
+        return subclasse(nome=nome, aporte=aporte, icone=icone, **extras)
 
     @classmethod
     def tipos_disponiveis(cls) -> dict[str, str]:
         return {t: c.nome_do_tipo for t, c in cls._registro.items()}
 
+    # -- métodos especiais ----------------------------------------------------
+
+    def __str__(self) -> str:
+        """``"🛒 Mercado (Variável, aporte R$ 1.200,00)"``."""
+        aporte = f"aporte {self.aporte}" if self.aporte is not None else "sem aporte"
+        return f"{self.icone} {self.nome} ({self.nome_do_tipo}, {aporte})"
+
     def __repr__(self) -> str:
         return f"{type(self).__name__}(nome={self.nome!r}, aporte={self.aporte})"
+
+    def __eq__(self, outro: object) -> bool:
+        """Duas caixinhas são a mesma se têm o mesmo id (identidade de entidade)."""
+        if not isinstance(outro, Caixinha):
+            return NotImplemented
+        return self.id == outro.id
+
+    def __hash__(self) -> int:
+        return hash(self.id)
 
 
 class ContaFixa(Caixinha):
@@ -200,3 +226,58 @@ class Reserva(Caixinha):
         if gasto:
             return f"Saque de {gasto} neste ciclo."
         return f"Guardando {self.aporte} por ciclo." if self.aporte else "Nada guardado neste ciclo."
+
+
+class Objetivo(Reserva):
+    """Reserva com uma **meta** de valor (ex.: viagem de R$ 6.000).
+
+    Segundo nível da hierarquia: ``Caixinha`` → ``Reserva`` → ``Objetivo``.
+    Herda todo o comportamento da reserva e acrescenta a meta.
+    """
+
+    tipo = "objetivo"
+    nome_do_tipo = "Objetivo"
+
+    def __init__(
+        self,
+        nome: str,
+        aporte: Dinheiro | None = None,
+        icone: str = "🎯",
+        id: str | None = None,
+        meta: Dinheiro | None = None,
+    ) -> None:
+        super().__init__(nome, aporte, icone, id)
+        if meta is None:
+            raise ErroDeNegocio("Um objetivo precisa de uma meta.")
+        self.meta = meta
+
+    @property
+    def meta(self) -> Dinheiro:
+        return self._meta
+
+    @meta.setter
+    def meta(self, valor: Dinheiro) -> None:
+        if not valor.eh_positivo():
+            raise ErroDeNegocio("A meta precisa ser maior que zero.")
+        self._meta = valor
+
+    def ciclos_para_meta(self) -> int | None:
+        """Quantos ciclos de aporte faltam para juntar a meta (``None`` sem aporte)."""
+        if not self.aporte:
+            return None
+        return -(-self.meta.centavos // self.aporte.centavos)  # divisão arredondando para cima
+
+    def dica(self, gasto: Dinheiro) -> str:
+        ciclos = self.ciclos_para_meta()
+        prazo = f"cerca de {ciclos} ciclo(s) até a meta" if ciclos else "defina um aporte para chegar lá"
+        return f"{super().dica(gasto)} Meta {self.meta}: {prazo}."
+
+    def para_dict(self) -> dict[str, Any]:
+        return {**super().para_dict(), "meta_centavos": self.meta.centavos}
+
+    @classmethod
+    def _extras_de_dict(cls, dados: dict[str, Any]) -> dict[str, Any]:
+        return {"meta": Dinheiro(dados["meta_centavos"])}
+
+    def __str__(self) -> str:
+        return f"{super().__str__()} — meta {self.meta}"

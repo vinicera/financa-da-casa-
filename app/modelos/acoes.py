@@ -144,6 +144,24 @@ class AdicionarParcelamento(Acao):
         return f"parcelamento “{self.parcelamento.descricao}”"
 
 
+class RemoverParcelamento(Acao):
+    def __init__(self, parcelamento_id: str) -> None:
+        self.parcelamento_id = parcelamento_id
+        self.parcelamento: Parcelamento | None = None
+
+    def executar(self, casa: "Casa") -> None:
+        self.parcelamento = casa._retirar_parcelamento(self.parcelamento_id)
+
+    def desfazer(self, casa: "Casa") -> None:
+        assert self.parcelamento is not None
+        casa._inserir_parcelamento(self.parcelamento)
+
+    @property
+    def descricao(self) -> str:
+        nome = self.parcelamento.descricao if self.parcelamento else self.parcelamento_id
+        return f"exclusão do parcelamento “{nome}”"
+
+
 class PagarParcela(Acao):
     def __init__(self, parcelamento_id: str, numero: int, em: date) -> None:
         self.parcelamento_id = parcelamento_id

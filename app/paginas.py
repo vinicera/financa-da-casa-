@@ -12,7 +12,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from .estado import Estado
-from .modelos import Caixinha, Casa, Dinheiro, Entrada, ErroDeNegocio, Resumo
+from .modelos import Caixinha, Casa, Dinheiro, Entrada, ErroDeNegocio, Gasto, Objetivo, Resumo
 from .modelos.casa import ORDENS_DE_GASTOS
 
 PASTA_TEMPLATES = Path(__file__).parent / "templates"
@@ -33,6 +33,9 @@ COR_LIVRE = "var(--primaria)"
 RAIO_DO_ANEL = 100
 VAO_ENTRE_FATIAS = 0.008  # fração da volta
 
+
+CAIXINHA_AUTOMATICA = "auto"
+"""Valor do campo caixinha que pede para a IA escolher."""
 
 def montar_anel(r: Resumo) -> dict[str, Any]:
     """Fatias do anel do dinheiro (SVG): gasto, reservado, guardado e livre."""
@@ -98,7 +101,7 @@ def criar_rotas_paginas(estado: Estado) -> APIRouter:
             {
                 "casa": estado.casa,
                 "hoje": estado.hoje(),
-                "erro": request.query_params.get("erro"),
+                "erro": request.query_params.get("erro") or estado.aviso_ao_iniciar,
                 "ok": request.query_params.get("ok"),
                 "caminho": request.url.path,
                 "url_atual": str(request.url.path)
@@ -107,13 +110,15 @@ def criar_rotas_paginas(estado: Estado) -> APIRouter:
             },
         )
 
-    def alterar(voltar: str | None, padrao: str, operacao: Callable[[Casa], Any], sucesso: str) -> RedirectResponse:
+    def alterar(
+        voltar: str | None, padrao: str, operacao: Callable[[Casa], Any], sucesso: str | Callable[[Any], str]
+    ) -> RedirectResponse:
         destino = _destino_seguro(voltar, padrao)
         try:
-            estado.alterar(operacao)
+            resultado = estado.alterar(operacao)
         except ErroDeNegocio as e:
             return _redirecionar(destino, erro=str(e))
-        return _redirecionar(destino, ok=sucesso)
+        return _redirecionar(destino, ok=sucesso(resultado) if callable(sucesso) else sucesso)
 
     # ---------------------------------------------------------------- resumo
 
@@ -167,15 +172,25 @@ def criar_rotas_paginas(estado: Estado) -> APIRouter:
         descricao: str = Form(...),
         valor: str = Form(...),
         data: str = Form(...),
-        caixinha_id: str = Form(""),
+        caixinha_id: str = Form(CAIXINHA_AUTOMATICA),
         voltar: str = Form("/gastos"),
     ) -> RedirectResponse:
-        return alterar(
-            voltar,
-            "/gastos",
-            lambda casa: casa.lancar_gasto(descricao, Dinheiro.de_texto(valor), _data(data), caixinha_id or None),
-            f"Gasto “{descricao.strip()}” lançado.",
-        )
+        def lancar(casa: Casa) -> tuple[Gasto, bool]:
+            escolhida, pela_ia = caixinha_id or None, False
+            if escolhida == CAIXINHA_AUTOMATICA:
+                sugestao = casa.sugerir_caixinha(descricao, estado.classificador)
+                escolhida, pela_ia = (sugestao.rotulo, True) if sugestao else (None, False)
+            return casa.lancar_gasto(descricao, Dinheiro.de_texto(valor), _data(data), escolhida), pela_ia
+
+        def mensagem(resultado: tuple[Gasto, bool]) -> str:
+            gasto, pela_ia = resultado
+            texto = f"Gasto “{gasto.descricao}” lançado"
+            caixinha = estado.casa.buscar_caixinha(gasto.caixinha_id)
+            if pela_ia and caixinha:
+                return f"{texto} em {caixinha.icone} {caixinha.nome} (sugestão da IA)."
+            return f"{texto}."
+
+        return alterar(voltar, "/gastos", lancar, mensagem)
 
     @rotas.post("/gastos/{gasto_id}/excluir")
     def excluir_gasto(gasto_id: str, voltar: str = Form("/gastos")) -> RedirectResponse:
@@ -194,15 +209,14 @@ def criar_rotas_paginas(estado: Estado) -> APIRouter:
         tipo: str = Form(...),
         aporte: str = Form(""),
         icone: str = Form("📦"),
+        meta: str = Form(""),
     ) -> RedirectResponse:
-        return alterar(
-            "/caixinhas",
-            "/caixinhas",
-            lambda casa: casa.criar_caixinha(
-                tipo, nome, Dinheiro.de_texto(aporte) if aporte.strip() else None, icone.strip()
-            ),
-            f"Caixinha “{nome.strip()}” criada.",
-        )
+        def criar(casa: Casa) -> Caixinha:
+            extras = {"meta": Dinheiro.de_texto(meta)} if tipo == Objetivo.tipo and meta.strip() else {}
+            valor = Dinheiro.de_texto(aporte) if aporte.strip() else None
+            return casa.criar_caixinha(tipo, nome, valor, icone.strip(), **extras)
+
+        return alterar("/caixinhas", "/caixinhas", criar, f"Caixinha “{nome.strip()}” criada.")
 
     @rotas.post("/caixinhas/{caixinha_id}/excluir")
     def excluir_caixinha(caixinha_id: str) -> RedirectResponse:
@@ -281,6 +295,15 @@ def criar_rotas_paginas(estado: Estado) -> APIRouter:
             "/parcelas",
             lambda casa: casa.pagar_parcela(parcelamento_id, numero, estado.hoje()),
             f"Parcela {numero} marcada como paga.",
+        )
+
+    @rotas.post("/parcelas/{parcelamento_id}/excluir")
+    def excluir_parcelamento(parcelamento_id: str) -> RedirectResponse:
+        return alterar(
+            "/parcelas",
+            "/parcelas",
+            lambda casa: casa.remover_parcelamento(parcelamento_id),
+            "Parcelamento excluído.",
         )
 
     return rotas

@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="1180" height="683.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1180 683" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="1180" height="683.0"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-683)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="1180" height="683.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="24" y="649.0" style="font-family: SegoeB; font-size: 18px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,1298) scale(1,-1)">Diagrama de classes — versão final (2/3): ações e estruturas de dados</text>
+			<text x="24" y="631.0" style="font-family: Segoe; font-size: 9.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,1262) scale(1,-1)">Pacotes app/modelos/acoes.py e app/estruturas — padrão Command, pilha encadeada, heap, merge sort e busca binária</text>
+			<polyline points="97.28799 460.8, 97.28799 425.8, 69.44816 425.8, 69.44816 390.8" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd;"/>
+			<polygon points="97.28799 460.8, 102.288 452.8, 97.28799 444.8, 92.28799 452.8" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(24%,29%,34%); fill-rule: evenodd;"/>
+			<text x="102.28798828125" y="441.8" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,883) scale(1,-1)">1</text>
+			<text x="74.4481640625" y="415.8" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,831) scale(1,-1)">1</text>
+			<rect x="80.027978515625" y="440.3" width="34.52001953125" height="10.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="82.027978515625" y="443.3" style="font-family: SegoeI; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,886) scale(1,-1)">_historico</text>
+			<polyline points="69.44816 258, 69.14758 198" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd;"/>
+			<polygon points="69.44816 258, 74.40802 249.9751, 69.36801 242.0002, 64.40815 250.0251" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(24%,29%,34%); fill-rule: evenodd;"/>
+			<text x="74.33795060179635" y="239.00027607007127" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,478) scale(1,-1)">1</text>
+			<text x="74.25779158570364" y="222.99972392992873" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,445) scale(1,-1)">0..*</text>
+			<polyline points="123.4365 390.8, 123.4365 430.8, 377.7514 430.8, 377.7514 549.3, 763.1477 549.3" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd;"/>
+			<polygon points="123.4365 390.8, 118.4365 398.8, 123.4365 406.8, 128.4365 398.8" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="128.43646484375" y="415.8" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,831) scale(1,-1)">1</text>
+			<text x="741.14765625" y="553.3" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,1106) scale(1,-1)">0..*</text>
+			<rect x="553.8029052734375" y="546.3" width="33.293212890625" height="10.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="555.8029052734375" y="549.3" style="font-family: SegoeI; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,1098) scale(1,-1)">T = Acao</text>
+			<polyline points="230.96 581.67, 497.0538 581.67, 497.0538 585.1, 763.1477 585.1" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<path d="M 763.147656,585.1 L 754.147656,589.6 Z" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 763.147656,585.1 L 754.147656,580.6 Z" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<rect x="331.4685546875" y="578.67" width="65.07666015625" height="10.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="333.4685546875" y="581.67" style="font-family: SegoeI; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,1163) scale(1,-1)">executar / desfazer</text>
+			<polyline points="230.96 482.13, 265.456 482.13, 265.456 390.8" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<path d="M 265.455957,390.8 L 269.955957,399.8 Z" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 265.455957,390.8 L 260.955957,399.8 Z" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<rect x="216.48940429687502" y="433.46500000000003" width="97.93310546875" height="10.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="218.48940429687502" y="436.46500000000003" style="font-family: SegoeI; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,872) scale(1,-1)">«usa» proximos_vencimentos</text>
+			<polyline points="230.96 472.176, 421.6449 472.176, 421.6449 151.8, 396.6449 151.8" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<path d="M 396.644922,151.8 L 405.644922,147.3 Z" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<path d="M 396.644922,151.8 L 405.644922,156.3 Z" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9;"/>
+			<rect x="384.5344482421875" y="308.98799999999994" width="74.220947265625" height="10.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="386.5344482421875" y="311.98799999999994" style="font-family: SegoeI; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,623) scale(1,-1)">«usa» gastos_do_ciclo</text>
+			<polyline points="635 441.4, 635 476.4, 815 476.4, 815 531.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<polygon points="815 531.4, 821.5 520.4, 808.5 520.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<polyline points="815 441.4, 815 531.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<polygon points="815 531.4, 821.5 520.4, 808.5 520.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<polyline points="995 441.4, 995 476.4, 815 476.4, 815 531.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<polygon points="815 531.4, 821.5 520.4, 808.5 520.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<polyline points="635 321.4, 635 343.4, 717 343.4, 717 476.4, 815 476.4, 815 531.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<polygon points="815 531.4, 821.5 520.4, 808.5 520.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<polyline points="815 321.4, 815 343.4, 897 343.4, 897 476.4, 815 476.4, 815 531.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<polygon points="815 531.4, 821.5 520.4, 808.5 520.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<polyline points="995 321.4, 995 343.4, 897 343.4, 897 476.4, 815 476.4, 815 531.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<polygon points="815 531.4, 821.5 520.4, 808.5 520.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<polyline points="635 201.4, 635 223.4, 717 223.4, 717 476.4, 815 476.4, 815 531.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<polygon points="815 531.4, 821.5 520.4, 808.5 520.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<polyline points="815 201.4, 815 223.4, 897 223.4, 897 476.4, 815 476.4, 815 531.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<polygon points="815 531.4, 821.5 520.4, 808.5 520.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<polyline points="995 201.4, 995 223.4, 897 223.4, 897 476.4, 815 476.4, 815 531.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: None; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+			<polygon points="815 531.4, 821.5 520.4, 808.5 520.4" style="stroke: rgb(24%,29%,34%); stroke-linecap: butt; stroke-width: 0.9; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="42.5" y="458.3" width="190.9599609375" height="142.2" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="40" y="460.8" width="190.9599609375" height="142.2" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="40" y="585.0" width="190.9599609375" height="18.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,96%,100%); fill-rule: evenodd;"/>
+			<text x="124.779296875" y="586.0" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,1172) scale(1,-1)">Casa</text>
+			<text x="46" y="574.3" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,1148) scale(1,-1)"># _historico: Pilha[Acao]</text>
+			<text x="46" y="564.1" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,1128) scale(1,-1)">…</text>
+			<path d="M 40,558.6 L 230.959961,558.6 Z" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="46" y="547.9" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,1095) scale(1,-1)">+ executar(acao: Acao): Acao</text>
+			<text x="46" y="537.7" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,1075) scale(1,-1)">+ desfazer(): Acao | None</text>
+			<text x="46" y="527.5" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,1055) scale(1,-1)">+ tamanho_historico: int  «property»</text>
+			<text x="46" y="517.3000000000001" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,1034) scale(1,-1)">+ pode_desfazer: bool  «property»</text>
+			<text x="46" y="507.1" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,1014) scale(1,-1)"># _inserir_gasto(g) / _retirar_gasto(id)</text>
+			<text x="46" y="496.9000000000001" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,993) scale(1,-1)"># _inserir_entrada(e) / _retirar_entrada(id)</text>
+			<text x="46" y="486.70000000000005" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,973) scale(1,-1)"># _inserir_caixinha(c) / _retirar_caixinha(id)</text>
+			<text x="46" y="476.5000000000001" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,953) scale(1,-1)"># _inserir_parcelamento(p) / _retirar_parcelamento(id)</text>
+			<text x="46" y="466.30000000000007" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,932) scale(1,-1)">…</text>
+			<rect x="765.64765625" y="528.9" width="103.70468749999998" height="71.60000000000002" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="763.14765625" y="531.4" width="103.70468749999998" height="71.60000000000002" style="stroke: rgb(67%,5%,29%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="763.14765625" y="574.0" width="103.70468749999998" height="29.0" style="stroke: rgb(67%,5%,29%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,89%,92%); fill-rule: evenodd;"/>
+			<text x="796.6234375" y="588.0" style="font-family: Segoe; font-size: 7.6px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,1176) scale(1,-1)">«interface»</text>
+			<text x="803.3349609375" y="577.0" style="font-family: SegoeBI; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,1154) scale(1,-1)">Acao</text>
+			<path d="M 763.147656,568 L 866.852344,568 Z" style="stroke: rgb(67%,5%,29%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="769.14765625" y="557.3" style="font-family: SegoeI; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,1114) scale(1,-1)">+ executar(casa: Casa)</text>
+			<text x="769.14765625" y="547.1" style="font-family: SegoeI; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,1094) scale(1,-1)">+ desfazer(casa: Casa)</text>
+			<text x="769.14765625" y="536.9000000000001" style="font-family: SegoeI; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,1073) scale(1,-1)">+ descricao: str  «property»</text>
+			<rect x="42.5" y="255.5" width="98.160546875" height="132.79999999999995" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="40" y="258.0" width="98.160546875" height="132.79999999999995" style="stroke: rgb(28%,39%,50%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="40" y="361.8" width="98.160546875" height="29.0" style="stroke: rgb(28%,39%,50%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(94%,95%,97%); fill-rule: evenodd;"/>
+			<text x="53.629687499999996" y="375.8" style="font-family: Segoe; font-size: 7.6px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,751) scale(1,-1)">«estrutura de dados»</text>
+			<text x="70.84541015625" y="364.8" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,729) scale(1,-1)">Pilha[T]</text>
+			<text x="46" y="351.1" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,702) scale(1,-1)"># _topo: _No[T] | None</text>
+			<text x="46" y="340.90000000000003" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,681) scale(1,-1)"># _tamanho: int</text>
+			<path d="M 40,335.4 L 138.160547,335.4 Z" style="stroke: rgb(28%,39%,50%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="46" y="324.70000000000005" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,649) scale(1,-1)">+ empilhar(valor: T)   O(1)</text>
+			<text x="46" y="314.50000000000006" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,629) scale(1,-1)">+ desempilhar(): T   O(1)</text>
+			<text x="46" y="304.30000000000007" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,608) scale(1,-1)">+ topo(): T   O(1)</text>
+			<text x="46" y="294.1000000000001" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,588) scale(1,-1)">+ esta_vazia(): bool</text>
+			<text x="46" y="283.9000000000001" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,567) scale(1,-1)">+ __len__(): int</text>
+			<text x="46" y="273.7000000000001" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,547) scale(1,-1)">+ __iter__(): Iterator[T]</text>
+			<text x="46" y="263.5000000000001" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,527) scale(1,-1)">+ __repr__(): str</text>
+			<rect x="42.5" y="151.10000000000002" width="97.15859375" height="44.400000000000006" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="40" y="153.60000000000002" width="97.15859375" height="44.400000000000006" style="stroke: rgb(28%,39%,50%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="40" y="180.0" width="97.15859375" height="18.0" style="stroke: rgb(28%,39%,50%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(94%,95%,97%); fill-rule: evenodd;"/>
+			<text x="72.876171875" y="181.0" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,362) scale(1,-1)">_No[T]</text>
+			<text x="46" y="169.29999999999995" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,338) scale(1,-1)">+ valor: T</text>
+			<text x="46" y="159.0999999999999" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,318) scale(1,-1)">+ proximo: _No[T] | None</text>
+			<rect x="200.660546875" y="245.3" width="134.59082031250003" height="143.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="198.160546875" y="247.8" width="134.59082031250003" height="143.0" style="stroke: rgb(28%,39%,50%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="198.160546875" y="361.8" width="134.59082031250003" height="29.0" style="stroke: rgb(28%,39%,50%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(94%,95%,97%); fill-rule: evenodd;"/>
+			<text x="218.36601562500002" y="375.8" style="font-family: Segoe; font-size: 7.6px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,751) scale(1,-1)">«estrutura de dados (heap)»</text>
+			<text x="219.77480468750002" y="364.8" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,729) scale(1,-1)">FilaDePrioridade[T]</text>
+			<text x="204.160546875" y="351.1" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,702) scale(1,-1)"># _dados: list[tuple[chave, ordem, T]]</text>
+			<text x="204.160546875" y="340.90000000000003" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,681) scale(1,-1)"># _chave: Callable[[T], Any]</text>
+			<text x="204.160546875" y="330.70000000000005" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,661) scale(1,-1)"># _contador: int</text>
+			<path d="M 198.160547,325.2 L 332.751367,325.2 Z" style="stroke: rgb(28%,39%,50%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="204.160546875" y="314.50000000000006" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,629) scale(1,-1)">+ inserir(item: T)   O(log n)</text>
+			<text x="204.160546875" y="304.30000000000007" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,608) scale(1,-1)">+ remover_minimo(): T   O(log n)</text>
+			<text x="204.160546875" y="294.1000000000001" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,588) scale(1,-1)">+ ver_minimo(): T   O(1)</text>
+			<text x="204.160546875" y="283.9000000000001" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,567) scale(1,-1)">+ esta_vazia(): bool</text>
+			<text x="204.160546875" y="273.7000000000001" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,547) scale(1,-1)">+ __len__(): int</text>
+			<text x="204.160546875" y="263.5000000000001" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,527) scale(1,-1)"># _subir(i)  # _descer(i)</text>
+			<text x="204.160546875" y="253.30000000000013" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,506) scale(1,-1)"># _menor(i, j)  # _trocar(i, j)</text>
+			<rect x="200.660546875" y="103.29999999999995" width="198.48437500000003" height="92.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="198.160546875" y="105.79999999999995" width="198.48437500000003" height="92.0" style="stroke: rgb(28%,39%,50%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="198.160546875" y="168.79999999999995" width="198.48437500000003" height="29.0" style="stroke: rgb(28%,39%,50%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(94%,95%,97%); fill-rule: evenodd;"/>
+			<text x="264.11748046875005" y="182.8" style="font-family: Segoe; font-size: 7.6px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,365) scale(1,-1)">«módulo (funções)»</text>
+			<text x="204.16054687500002" y="171.8" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,343) scale(1,-1)">estruturas.ordenacao / estruturas.busca</text>
+			<path d="M 198.160547,162.8 L 396.644922,162.8 Z" style="stroke: rgb(28%,39%,50%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="204.160546875" y="152.0999999999999" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,304) scale(1,-1)">+ merge_sort(itens, chave, decrescente): list   O(n log n)</text>
+			<text x="204.160546875" y="141.89999999999986" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,283) scale(1,-1)">+ limite_inferior(itens, alvo, chave): int   O(log n)</text>
+			<text x="204.160546875" y="131.69999999999982" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,263) scale(1,-1)">+ limite_superior(itens, alvo, chave): int   O(log n)</text>
+			<text x="204.160546875" y="121.49999999999977" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,242) scale(1,-1)">+ fatia_por_intervalo(itens, ini, fim, chave): list</text>
+			<text x="204.160546875" y="111.29999999999973" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,222) scale(1,-1)">+ inserir_ordenado(itens, item, chave): int</text>
+			<rect x="562.5" y="368.1" width="150.0" height="70.80000000000001" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="560" y="370.6" width="150" height="70.80000000000001" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="560" y="423.4" width="150" height="18.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,96%,100%); fill-rule: evenodd;"/>
+			<text x="598.93798828125" y="424.4" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,848) scale(1,-1)">AdicionarGasto</text>
+			<text x="566" y="412.7" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,825) scale(1,-1)">+ gasto: Gasto</text>
+			<path d="M 560,407.2 L 710,407.2 Z" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="566" y="396.5" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,793) scale(1,-1)">+ executar(casa)</text>
+			<text x="566" y="386.3" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,772) scale(1,-1)">+ desfazer(casa)</text>
+			<text x="566" y="376.1" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,752) scale(1,-1)">+ descricao: str</text>
+			<rect x="742.5" y="357.9" width="150.0" height="81.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="740" y="360.4" width="150" height="81.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="740" y="423.4" width="150" height="18.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,96%,100%); fill-rule: evenodd;"/>
+			<text x="780.5419921875" y="424.4" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,848) scale(1,-1)">RemoverGasto</text>
+			<text x="746" y="412.7" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,825) scale(1,-1)">+ gasto_id: str</text>
+			<text x="746" y="402.5" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,805) scale(1,-1)">+ gasto: Gasto | None</text>
+			<path d="M 740,397 L 890,397 Z" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="746" y="386.3" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,772) scale(1,-1)">+ executar(casa)</text>
+			<text x="746" y="376.1" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,752) scale(1,-1)">+ desfazer(casa)</text>
+			<text x="746" y="365.90000000000003" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,731) scale(1,-1)">+ descricao: str</text>
+			<rect x="922.5" y="368.1" width="150.0" height="70.80000000000001" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="920" y="370.6" width="150" height="70.80000000000001" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="920" y="423.4" width="150" height="18.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,96%,100%); fill-rule: evenodd;"/>
+			<text x="954.287109375" y="424.4" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,848) scale(1,-1)">AdicionarEntrada</text>
+			<text x="926" y="412.7" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,825) scale(1,-1)">+ entrada: Entrada</text>
+			<path d="M 920,407.2 L 1070,407.2 Z" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="926" y="396.5" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,793) scale(1,-1)">+ executar(casa)</text>
+			<text x="926" y="386.3" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,772) scale(1,-1)">+ desfazer(casa)</text>
+			<text x="926" y="376.1" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,752) scale(1,-1)">+ descricao: str</text>
+			<rect x="562.5" y="237.89999999999998" width="150.0" height="81.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="560" y="240.39999999999998" width="150" height="81.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="560" y="303.4" width="150" height="18.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,96%,100%); fill-rule: evenodd;"/>
+			<text x="595.89111328125" y="304.4" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,608) scale(1,-1)">RemoverEntrada</text>
+			<text x="566" y="292.7" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,585) scale(1,-1)">+ entrada_id: str</text>
+			<text x="566" y="282.5" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,565) scale(1,-1)">+ entrada: Entrada | None</text>
+			<path d="M 560,277 L 710,277 Z" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="566" y="266.3" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,532) scale(1,-1)">+ executar(casa)</text>
+			<text x="566" y="256.1" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,512) scale(1,-1)">+ desfazer(casa)</text>
+			<text x="566" y="245.90000000000003" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,491) scale(1,-1)">+ descricao: str</text>
+			<rect x="742.5" y="248.09999999999997" width="150.0" height="70.80000000000001" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="740" y="250.59999999999997" width="150" height="70.80000000000001" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="740" y="303.4" width="150" height="18.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,96%,100%); fill-rule: evenodd;"/>
+			<text x="772.24609375" y="304.4" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,608) scale(1,-1)">AdicionarCaixinha</text>
+			<text x="746" y="292.7" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,585) scale(1,-1)">+ caixinha: Caixinha</text>
+			<path d="M 740,287.2 L 890,287.2 Z" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="746" y="276.5" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,553) scale(1,-1)">+ executar(casa)</text>
+			<text x="746" y="266.3" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,532) scale(1,-1)">+ desfazer(casa)</text>
+			<text x="746" y="256.1" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,512) scale(1,-1)">+ descricao: str</text>
+			<rect x="922.5" y="237.89999999999998" width="150.0" height="81.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="920" y="240.39999999999998" width="150" height="81.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="920" y="303.4" width="150" height="18.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,96%,100%); fill-rule: evenodd;"/>
+			<text x="953.85009765625" y="304.4" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,608) scale(1,-1)">RemoverCaixinha</text>
+			<text x="926" y="292.7" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,585) scale(1,-1)">+ caixinha_id: str</text>
+			<text x="926" y="282.5" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,565) scale(1,-1)">+ caixinha: Caixinha | None</text>
+			<path d="M 920,277 L 1070,277 Z" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="926" y="266.3" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,532) scale(1,-1)">+ executar(casa)</text>
+			<text x="926" y="256.1" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,512) scale(1,-1)">+ desfazer(casa)</text>
+			<text x="926" y="245.90000000000003" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,491) scale(1,-1)">+ descricao: str</text>
+			<rect x="562.5" y="128.10000000000002" width="150.0" height="70.80000000000001" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="560" y="130.60000000000002" width="150" height="70.80000000000001" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="560" y="183.39999999999998" width="150" height="18.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,96%,100%); fill-rule: evenodd;"/>
+			<text x="580.10498046875" y="184.39999999999998" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,368) scale(1,-1)">AdicionarParcelamento</text>
+			<text x="566" y="172.69999999999993" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,345) scale(1,-1)">+ parcelamento: Parcelamento</text>
+			<path d="M 560,167.2 L 710,167.2 Z" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="566" y="156.4999999999999" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,312) scale(1,-1)">+ executar(casa)</text>
+			<text x="566" y="146.29999999999984" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,292) scale(1,-1)">+ desfazer(casa)</text>
+			<text x="566" y="136.0999999999998" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,272) scale(1,-1)">+ descricao: str</text>
+			<rect x="742.5" y="117.89999999999998" width="150.0" height="81.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="740" y="120.39999999999998" width="150" height="81.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="740" y="183.39999999999998" width="150" height="18.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,96%,100%); fill-rule: evenodd;"/>
+			<text x="761.708984375" y="184.39999999999998" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,368) scale(1,-1)">RemoverParcelamento</text>
+			<text x="746" y="172.69999999999993" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,345) scale(1,-1)">+ parcelamento_id: str</text>
+			<text x="746" y="162.4999999999999" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,324) scale(1,-1)">+ parcelamento: … | None</text>
+			<path d="M 740,157 L 890,157 Z" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="746" y="146.29999999999984" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,292) scale(1,-1)">+ executar(casa)</text>
+			<text x="746" y="136.0999999999998" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,272) scale(1,-1)">+ desfazer(casa)</text>
+			<text x="746" y="125.89999999999975" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,251) scale(1,-1)">+ descricao: str</text>
+			<rect x="922.5" y="97.5" width="150.0" height="101.39999999999998" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(85%,87%,89%); fill-rule: evenodd;"/>
+			<rect x="920" y="100.0" width="150" height="101.39999999999998" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="920" y="183.39999999999998" width="150" height="18.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 1.1; fill: rgb(90%,96%,100%); fill-rule: evenodd;"/>
+			<text x="964.49462890625" y="184.39999999999998" style="font-family: SegoeB; font-size: 10px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,368) scale(1,-1)">PagarParcela</text>
+			<text x="926" y="172.69999999999993" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,345) scale(1,-1)">+ parcelamento_id: str</text>
+			<text x="926" y="162.4999999999999" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,324) scale(1,-1)">+ numero: int</text>
+			<text x="926" y="152.29999999999984" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,304) scale(1,-1)">+ em: date</text>
+			<text x="926" y="142.0999999999998" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,284) scale(1,-1)"># _nome: str</text>
+			<path d="M 920,136.6 L 1070,136.6 Z" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 0.8;"/>
+			<text x="926" y="125.89999999999975" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,251) scale(1,-1)">+ executar(casa)</text>
+			<text x="926" y="115.6999999999997" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,231) scale(1,-1)">+ desfazer(casa)</text>
+			<text x="926" y="105.49999999999966" style="font-family: Segoe; font-size: 7.6px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,210) scale(1,-1)">+ descricao: str</text>
+			<rect x="560" y="19.5" width="270.65351562499995" height="40.5" style="stroke: rgb(85%,70%,29%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,98%,91%); fill-rule: evenodd;"/>
+			<text x="567" y="47.0" style="font-family: Segoe; font-size: 7.8px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,94) scale(1,-1)">Padrão Command: cada operação é um objeto com executar() e desfazer().</text>
+			<text x="567" y="36.5" style="font-family: Segoe; font-size: 7.8px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,73) scale(1,-1)">Casa.desfazer() desempilha a última Acao e chama desfazer() sem saber</text>
+			<text x="567" y="26.0" style="font-family: Segoe; font-size: 7.8px;fill: rgb(12%,16%,20%); stroke:none;" transform="translate(0,52) scale(1,-1)">o tipo concreto (polimorfismo sobre 9 implementações).</text>
+			<text x="850" y="655.0" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,1310) scale(1,-1)">+ público   # protegido (_x)   itálico = abstrato   {classe} = atributo de classe</text>
+			<rect x="850" y="639.0" width="9" height="9.0" style="stroke: rgb(4%,41%,63%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(90%,96%,100%); fill-rule: evenodd;"/>
+			<text x="862" y="640.0" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,1280) scale(1,-1)">domínio</text>
+			<rect x="898.542724609375" y="639.0" width="9.0" height="9.0" style="stroke: rgb(72%,54%,0%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,95%,76%); fill-rule: evenodd;"/>
+			<text x="910.542724609375" y="640.0" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,1280) scale(1,-1)">abstrata</text>
+			<rect x="946.2724609375" y="639.0" width="9.0" height="9.0" style="stroke: rgb(67%,5%,29%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,89%,92%); fill-rule: evenodd;"/>
+			<text x="958.2724609375" y="640.0" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,1280) scale(1,-1)">interface</text>
+			<rect x="995.9541015625" y="639.0" width="9.0" height="9.0" style="stroke: rgb(12%,44%,15%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(89%,97%,89%); fill-rule: evenodd;"/>
+			<text x="1007.9541015625" y="640.0" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,1280) scale(1,-1)">valor</text>
+			<rect x="1033.180908203125" y="639.0" width="9.0" height="9.0" style="stroke: rgb(35%,23%,67%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(91%,88%,97%); fill-rule: evenodd;"/>
+			<text x="1045.180908203125" y="640.0" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,1280) scale(1,-1)">serviço</text>
+			<rect x="1077.16064453125" y="639.0" width="9.0" height="9.0" style="stroke: rgb(28%,39%,50%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(94%,95%,97%); fill-rule: evenodd;"/>
+			<text x="1089.16064453125" y="640.0" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,1280) scale(1,-1)">estrutura</text>
+			<rect x="1127.86767578125" y="639.0" width="9.0" height="9.0" style="stroke: rgb(76%,17%,17%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(100%,93%,93%); fill-rule: evenodd;"/>
+			<text x="1139.86767578125" y="640.0" style="font-family: Segoe; font-size: 7.5px;fill: rgb(38%,43%,48%); stroke:none;" transform="translate(0,1280) scale(1,-1)">exceção</text>
+		</g>
+	</g>
+</svg>

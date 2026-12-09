@@ -115,8 +115,7 @@ def trecho(arquivo: str, inicio: str, quantidade: int, pular: tuple[str, ...] = 
             break
         if any(re.search(p, texto) for p in pular):
             continue
-        # A fonte Courier não tem emoji: mostra o mesmo valor como escape do Python.
-        escolhidas.append(texto.replace("\U0001f4e6", "\\U0001f4e6"))
+        escolhidas.append(texto)
     cabecalho = f"# {arquivo}, a partir da linha {n + 1}"
     return Preformatted("\n".join([cabecalho, *escolhidas]), E["codigo"])
 
@@ -276,7 +275,7 @@ def template_method() -> list:
             f"<b>Gancho com padrão:</b> <i>_extras_de_dict()</i> {onde(cx, r'def _extras_de_dict')}, sobrescrito em Objetivo.",
             "<b>Classes concretas:</b> ContaFixa, Variavel, Reserva e Objetivo (Objetivo herda de Reserva: dois níveis).",
         ],
-        trecho(cx, r"def _extras_de_dict\(cls, dados", 17, pular=(r'"""',), antes=1),
+        trecho(cx, r"def _extras_de_dict\(cls, dados", 17, pular=(r'"""', r"icone="), antes=1),
         [
             "A lógica comum fica num lugar só; cada subclasse escreve apenas o que é diferente nela.",
             f"O resumo do ciclo trata todas as caixinhas do mesmo jeito ({onde('app/modelos/casa.py', r'c.acumula_entre_ciclos\(\)')}).",
